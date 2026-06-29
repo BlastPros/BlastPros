@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlastPro Pressure Washing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #152336;
+    --navy-light: #1E3452;
+    --cyan: #00C2D4;
+    --cyan-dim: rgba(0,194,212,0.15);
+    --yellow: #FFD23F;
+    --white: #F8F9FA;
+    --gray: #8A9BB0;
+    --text: #E2E8F0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,194,212,0.12);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: var(--cyan); color: var(--navy);
+    border: none; padding: 0.6rem 1.4rem;
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--yellow); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--navy) 60%, var(--navy-light) 100%);
+  }
+
+  /* Water jet sweep animation */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,194,212,0.07), transparent);
+    animation: jetSweep 3.5s ease-in-out infinite;
+  }
+  @keyframes jetSweep {
+    0% { left: -60%; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { left: 110%; opacity: 0; }
+  }
+
+  /* Diagonal stripe texture */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 40px,
+      rgba(0,194,212,0.025) 40px,
+      rgba(0,194,212,0.025) 41px
+    );
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--cyan-dim); border: 1px solid rgba(0,194,212,0.3);
+    padding: 0.4rem 0.9rem; margin-bottom: 1.8rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--cyan);
+    width: fit-content;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    position: relative; z-index: 1;
+    animation: blastIn 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes blastIn {
+    from { opacity: 0; transform: translateY(40px) skewY(-2deg); filter: blur(8px); }
+    to   { opacity: 1; transform: none; filter: none; }
+  }
+  .hero-headline .cyan { color: var(--cyan); }
+  .hero-headline .yellow { color: var(--yellow); }
+
+  .hero-sub {
+    margin-top: 2rem;
+    max-width: 480px;
+    font-size: 1.05rem; font-weight: 300; line-height: 1.7;
+    color: var(--gray);
+    animation: blastIn 0.8s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: blastIn 0.8s 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .btn-primary {
+    background: var(--cyan); color: var(--navy);
+    border: none; padding: 1rem 2.2rem;
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 0.9rem; letter-spacing: 0.07em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--yellow); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25); padding: 1rem 2.2rem;
+    font-family: 'Inter', sans-serif; font-weight: 600;
+    font-size: 0.9rem; letter-spacing: 0.07em; text-transform: uppercase;
+    cursor: pointer; transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-flex; align-items: center;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 2rem;
+    animation: blastIn 0.8s 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem; color: var(--cyan); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.25rem; }
+
+  /* ── SERVICES ── */
+  .services {
+    background: var(--white);
+    padding: 7rem 4rem;
+  }
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    color: var(--navy); line-height: 1.05; margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: #5a6a7e; max-width: 500px; line-height: 1.7; margin-bottom: 3.5rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: #dde3ec;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 2.4rem 2rem;
+    position: relative; overflow: hidden;
+    cursor: default;
+    transition: background 0.25s;
+  }
+  .service-card:hover { background: var(--navy); }
+  .service-card:hover .svc-title,
+  .service-card:hover .svc-desc,
+  .service-card:hover .svc-price { color: var(--white); }
+  .service-card:hover .svc-icon { background: var(--cyan-dim); color: var(--cyan); }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    height: 3px; width: 0;
+    background: var(--cyan);
+    transition: width 0.35s ease;
+  }
+  .service-card:hover::after { width: 100%; }
+
+  .svc-icon {
+    width: 48px; height: 48px;
+    background: #EFF3F8;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.5rem;
+    transition: background 0.25s, color 0.25s;
+    color: var(--navy);
+  }
+  .svc-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 0.04em;
+    color: var(--navy); margin-bottom: 0.75rem;
+    transition: color 0.25s;
+  }
+  .svc-desc {
+    font-size: 0.88rem; color: #5a6a7e; line-height: 1.65;
+    margin-bottom: 1.5rem; transition: color 0.25s;
+  }
+  .svc-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--navy);
+    transition: color 0.25s;
+  }
+  .svc-price span { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 500; color: var(--gray); }
+
+  /* ── PROCESS ── */
+  .process {
+    background: var(--navy-mid);
+    padding: 7rem 4rem;
+  }
+  .process .section-title { color: var(--white); }
+  .process .section-sub { color: var(--gray); }
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0; position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 2rem; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, var(--cyan), var(--yellow), var(--cyan));
+    opacity: 0.3;
+  }
+  .step { padding: 3.5rem 2rem 2rem; position: relative; }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; line-height: 1;
+    color: rgba(0,194,212,0.12);
+    position: absolute; top: 0; left: 2rem;
+  }
+  .step-dot {
+    width: 16px; height: 16px;
+    background: var(--cyan); border-radius: 50%;
+    margin-bottom: 2rem; position: relative; z-index: 1;
+  }
+  .step-title {
+    font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 0.5rem;
+  }
+  .step-desc { font-size: 0.85rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 7rem 4rem;
+    background: var(--navy);
+  }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .why-text .section-title { color: var(--white); }
+  .why-text .section-sub { color: var(--gray); }
+
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    font-size: 0.9rem; color: var(--text); line-height: 1.5;
+  }
+  .feature-list li::before {
+    content: '→';
+    color: var(--cyan); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem;
+  }
+
+  .why-visual {
+    background: var(--navy-light);
+    border: 1px solid rgba(0,194,212,0.15);
+    padding: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .why-visual::before {
+    content: '';
+    position: absolute; top: -50%; right: -50%;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0,194,212,0.1) 0%, transparent 70%);
+  }
+  .guarantee-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem; color: var(--cyan); line-height: 1;
+  }
+  .guarantee-sub { font-size: 0.85rem; color: var(--gray); margin-top: 0.5rem; line-height: 1.6; }
+  .divider { height: 1px; background: rgba(255,255,255,0.08); margin: 1.5rem 0; }
+  .rating-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .stars { color: var(--yellow); font-size: 1rem; letter-spacing: 0.05em; }
+  .rating-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--white); }
+  .rating-label { font-size: 0.78rem; color: var(--gray); }
+
+  /* ── QUOTE FORM ── */
+  .quote {
+    background: var(--cyan);
+    padding: 6rem 4rem;
+  }
+  .quote-inner {
+    max-width: 800px; margin: 0 auto; text-align: center;
+  }
+  .quote .section-eyebrow { color: var(--navy); opacity: 0.7; }
+  .quote .section-title { color: var(--navy); margin-bottom: 0.5rem; }
+  .quote-desc { font-size: 1rem; color: var(--navy); opacity: 0.75; margin-bottom: 2.5rem; }
+  .quote-form {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .form-group { display: flex; flex-direction: column; text-align: left; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--navy); margin-bottom: 0.4rem; opacity: 0.7;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(13,27,42,0.1);
+    border: 1.5px solid rgba(13,27,42,0.2);
+    padding: 0.85rem 1rem;
+    font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    color: var(--navy); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(13,27,42,0.4); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--navy); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select { appearance: none; cursor: pointer; }
+  .btn-submit {
+    grid-column: 1 / -1;
+    background: var(--navy); color: var(--white);
+    border: none; padding: 1.1rem;
+    font-family: 'Inter', sans-serif; font-weight: 700;
+    font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: #0a1520; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--navy-mid);
+    padding: 7rem 4rem;
+  }
+  .testimonials .section-title { color: var(--white); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .testi-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem;
+  }
+  .testi-stars { color: var(--yellow); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .testi-quote { font-size: 0.92rem; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 1.5rem; }
+  .testi-author { font-size: 0.78rem; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; }
+  .testi-loc { font-size: 0.75rem; color: var(--gray); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060e18;
+    padding: 4rem 4rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.9rem; display: block; margin-bottom: 1rem; }
+  .footer-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.65; max-width: 250px; }
+  .footer-col h4 {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-col a { font-size: 0.83rem; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy { font-size: 0.75rem; color: #3a4d63; }
+  .footer-legal { display: flex; gap: 1.5rem; }
+  .footer-legal a { font-size: 0.75rem; color: #3a4d63; text-decoration: none; }
+  .footer-legal a:hover { color: var(--gray); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, .services, .process, .why, .quote, .testimonials, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .quote-form { grid-template-columns: 1fr; }
+    .quote-form .form-group.full { grid-column: 1; }
+    .btn-submit { grid-column: 1; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Blast<span>Pro</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+  </ul>
+  <button class="nav-cta" onclick="window.open('https://forms.gle/pzqUrNLLhhbPgTUf9','_blank')">Contact Us</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <h1 class="hero-headline">
+    WE BLAST<br>
+    <span class="cyan">GRIME</span><br>
+    INTO<br>
+    <span class="yellow">HISTORY</span>
+  </h1>
+  <p class="hero-sub">Professional pressure washing for driveways, decks, roofs, siding, and commercial surfaces. Results that speak for themselves — guaranteed.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="window.open('https://forms.gle/pzqUrNLLhhbPgTUf9','_blank')">Contact Us</button>
+    <a class="btn-ghost" href="#services">View Services ↓</a>
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-eyebrow">What We Clean</p>
+  <h2 class="section-title">Any Surface.<br>Any Time.</h2>
+  <p class="section-sub">From driveways to back patios we will get the job done at a fair and reasonable price.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-icon">🏠</div>
+      <div class="svc-title">Driveway & Concrete</div>
+      <p class="svc-desc">High-pressure surface cleaning that removes oil stains, tire marks, moss, and years of embedded grime from concrete and pavers.</p>
+      <div class="svc-price">From $149 <span>/ standard driveway</span></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon">🌿</div>
+      <div class="svc-title">Patio</div>
+      <p class="svc-desc">Blast away dirt, algae, and stains from your patio surfaces — leaving your outdoor space clean and ready to enjoy.</p>
+      <div class="svc-price">Variable <span>/ depending on size</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-grid">
+    <div class="why-text">
+      <p class="section-eyebrow">Why BlastPro</p>
+      <h2 class="section-title">We Don't Cut<br>Corners. We<br>Clean Them.</h2>
+      <p class="section-sub">Here's what sets us apart from the guys with a rented machine.</p>
+      <ul class="feature-list">
+        <li>Flexible scheduling including weekends and early mornings</li>
+        <li>Transparent pricing — the quote you get is the price you pay</li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="guarantee-tag">100%<br>SATISFACTION<br>GUARANTEE</div>
+      <p class="guarantee-sub">We're not done until you're completely satisfied with the results. No fine print, no excuses.</p>
+      <div class="divider"></div>
+
+      <div style="font-size:0.82rem; color:var(--gray); line-height:1.7;">
+        <strong style="color:var(--white);">📞 865-279-9761</strong><br>
+        Mon–Sat · 7AM – 6PM<br>
+        <a href="mailto:BlastPros1@hotmail.com" style="color:var(--cyan);text-decoration:none;">BlastPros1@hotmail.com</a><br>
+        <a href="https://www.google.com/maps/search/Farragut,+TN" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">📍 Serving the Farragut, TN Area</a><br>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Blast<span>Pro</span></span>
+      <p class="footer-desc">Professional pressure washing for residential and commercial properties. Serving the region since 2017.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Driveway & Concrete</a></li>
+        <li><a href="#services">Patio</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#why">About Us</a></li>
+        <li><a href="https://forms.gle/pzqUrNLLhhbPgTUf9" target="_blank" rel="noopener">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:8652799761">865-279-9761</a></li>
+        <li><a href="mailto:itennison@icloud.com">itennison@icloud.com</a></li>
+        <li><a href="https://www.google.com/maps/search/Farragut,+TN" target="_blank" rel="noopener">Service Area Map</a></li>
+        <li><a href="#">Schedule Online</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 BlastPro Pressure Washing. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const subject = encodeURIComponent('BlastPro Appointment Request');
+    const body = encodeURIComponent('Hi, I would like to request an appointment for pressure washing services.');
+    window.location.href = 'mailto:BlastPros1@hotmail.com?subject=' + subject + '&body=' + body;
+  }
+
+  // Scroll-reveal for service cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = `blastIn 0.6s ${i * 0.08}s cubic-bezier(0.16,1,0.3,1) both`;
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .testi-card, .step').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
